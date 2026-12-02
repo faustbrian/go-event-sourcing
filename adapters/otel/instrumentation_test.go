@@ -156,7 +156,7 @@ func TestInstrumentationPreservesCallerContextFromHostileTracer(t *testing.T) {
 		if downstream.Value(key) != wantValue {
 			return errors.New("caller context value was replaced")
 		}
-		if context.Cause(downstream) != wantCause {
+		if context.Cause(downstream) != wantCause { //nolint:errorlint // the test asserts exact error identity.
 			return errors.New("caller cancellation cause was replaced")
 		}
 		return nil
@@ -202,7 +202,7 @@ func TestInstrumentationPreservesCallerContextWhenTracerReturnsNilSpan(t *testin
 	if err != nil {
 		t.Fatalf("WrapDispatcher() error = %v", err)
 	}
-	if got := dispatcher.Dispatch(ctx, nil); got != want {
+	if got := dispatcher.Dispatch(ctx, nil); got != want { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("Dispatch() error = %v, want exact %v", got, want)
 	}
 }

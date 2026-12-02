@@ -209,8 +209,8 @@ func TestRecordCodecBoundaryContracts(t *testing.T) {
 
 	category := errors.New("category")
 	cause := errors.New("cause")
-	if recordFailure(category, nil) != category ||
-		recordFailure(category, category) != category {
+	if recordFailure(category, nil) != category || //nolint:errorlint // the test asserts exact error identity.
+		recordFailure(category, category) != category { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatal("record failure did not preserve its category")
 	}
 	combined := recordFailure(category, cause)

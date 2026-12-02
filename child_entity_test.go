@@ -186,7 +186,7 @@ func (order *childOrder) apply(event eventsourcing.DecodedEvent) error {
 }
 
 func (line *childOrderLine) changeQuantity(quantity uint32) error {
-	if quantity == 0 || quantity == line.quantity {
+	if quantity == 0 || quantity == line.quantity { //nolint:nilaway // the receiver comes from order.lines after addLine stored the line.
 		return errors.New("quantity must be positive and changed")
 	}
 	event, err := eventsourcing.NewDecodedEvent(

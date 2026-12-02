@@ -218,6 +218,8 @@ func matchesExpectedVersion(
 		return actual != 0
 	case eventsourcing.ExpectedVersionExact:
 		return actual == expected.Version()
+	case eventsourcing.ExpectedVersionAny:
+		fallthrough
 	default:
 		return true
 	}

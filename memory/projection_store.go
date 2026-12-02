@@ -38,7 +38,7 @@ func (store *ProjectionStore) Load(
 
 	store.mutex.RLock()
 	defer store.mutex.RUnlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return 0, err
 	}
 	checkpoint, exists := store.checkpoints[name]
@@ -60,7 +60,7 @@ func (store *ProjectionStore) Status(
 
 	store.mutex.RLock()
 	defer store.mutex.RUnlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return projection.Status{}, err
 	}
 
@@ -83,7 +83,7 @@ func (store *ProjectionStore) Save(
 
 	store.mutex.Lock()
 	defer store.mutex.Unlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return err
 	}
 	if store.state(name) == projection.StatePaused {
@@ -110,7 +110,7 @@ func (store *ProjectionStore) Pause(
 
 	store.mutex.Lock()
 	defer store.mutex.Unlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return projection.Status{}, err
 	}
 	store.states[name] = projection.StatePaused
@@ -129,7 +129,7 @@ func (store *ProjectionStore) Resume(
 
 	store.mutex.Lock()
 	defer store.mutex.Unlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return projection.Status{}, err
 	}
 	delete(store.states, name)
@@ -149,7 +149,7 @@ func (store *ProjectionStore) ResetCheckpoint(
 
 	store.mutex.Lock()
 	defer store.mutex.Unlock()
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // store.validate at the top of this method rejected a nil ctx.
 		return projection.Status{}, err
 	}
 	if store.state(name) != projection.StatePaused {

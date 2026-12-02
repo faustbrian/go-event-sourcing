@@ -505,7 +505,7 @@ func TestRecordHandlerReturnsRedactedPositionedFailures(t *testing.T) {
 	}
 	err = failing.Handle(context.Background(), record)
 	assertHandlerError(t, err, sensitive, record.Topic, 3, 17)
-	if strings.Contains(err.Error(), "secret") {
+	if strings.Contains(err.Error(), "secret") { //nolint:nilaway // the assertion helper above failed the test unless err matched the expected error.
 		t.Fatalf("consumer diagnostic was disclosed: %v", err)
 	}
 
@@ -523,7 +523,7 @@ func TestRecordHandlerReturnsRedactedPositionedFailures(t *testing.T) {
 	}
 	err = panicking.Handle(context.Background(), record)
 	assertHandlerError(t, err, ErrConsumerPanic, record.Topic, 3, 17)
-	if strings.Contains(err.Error(), "secret") {
+	if strings.Contains(err.Error(), "secret") { //nolint:nilaway // the assertion helper above failed the test unless err matched the expected error.
 		t.Fatalf("panic value was disclosed: %v", err)
 	}
 }

@@ -145,13 +145,13 @@ func TestIncompleteInstrumentationIsRejectedWithoutDereference(t *testing.T) {
 	if _, err := instrumentation.WrapKafkaPublisher(
 		&recordingKafkaPublisher{},
 		KafkaPropagationConfig{},
-	); err != ErrRuntimeRequired {
+	); err != ErrRuntimeRequired { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("WrapKafkaPublisher() error = %v", err)
 	}
 	if _, err := instrumentation.WrapProjectionRunner(
 		"summary",
 		&telemetryProjectionRunner{},
-	); err != ErrRuntimeRequired {
+	); err != ErrRuntimeRequired { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("WrapProjectionRunner() error = %v", err)
 	}
 	if err := instrumentation.RecordProjectionLag(
@@ -159,7 +159,7 @@ func TestIncompleteInstrumentationIsRejectedWithoutDereference(t *testing.T) {
 		"summary",
 		0,
 		0,
-	); err != ErrRuntimeRequired {
+	); err != ErrRuntimeRequired { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("RecordProjectionLag() error = %v", err)
 	}
 }

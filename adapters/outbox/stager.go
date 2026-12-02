@@ -153,17 +153,17 @@ func (stager *Stager) Stage(
 	}
 	events, err := eventpostgres.NewTx(staging, stager.eventConfig)
 	if err != nil {
-		return nil, stager.failStaging(staging, err)
+		return nil, stager.failStaging(staging, err) //nolint:contextcheck // rollback cleanup must run after ctx is cancelled, on a fresh context bounded by cleanupTimeout that pgx tracers see without caller values.
 	}
 	messages, err := events.Stage(ctx, stream, expected, pending)
 	if err != nil {
-		return nil, stager.failStaging(staging, err)
+		return nil, stager.failStaging(staging, err) //nolint:contextcheck // rollback cleanup must run after ctx is cancelled, on a fresh context bounded by cleanupTimeout that pgx tracers see without caller values.
 	}
 	envelopes := make([]outbox.Envelope, 0, len(messages))
 	for index, message := range messages {
 		envelope, err := stager.codec.encodeResolved(message, topics[index])
 		if err != nil {
-			return nil, stager.failStaging(
+			return nil, stager.failStaging( //nolint:contextcheck // rollback cleanup must run after ctx is cancelled, on a fresh context bounded by cleanupTimeout that pgx tracers see without caller values.
 				staging,
 				stageFailure(ErrEnvelopeEncoding, err),
 			)
@@ -175,13 +175,13 @@ func (stager *Stager) Stage(
 		staging,
 		envelopes,
 	); err != nil {
-		return nil, stager.failStaging(
+		return nil, stager.failStaging( //nolint:contextcheck // rollback cleanup must run after ctx is cancelled, on a fresh context bounded by cleanupTimeout that pgx tracers see without caller values.
 			staging,
 			stageFailure(ErrOutboxWrite, err),
 		)
 	}
 	if err := staging.Commit(ctx); err != nil {
-		return nil, stager.failStaging(
+		return nil, stager.failStaging( //nolint:contextcheck // rollback cleanup must run after ctx is cancelled, on a fresh context bounded by cleanupTimeout that pgx tracers see without caller values.
 			staging,
 			stageFailure(ErrTransactionStaging, err),
 		)

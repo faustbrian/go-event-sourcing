@@ -198,7 +198,7 @@ func FuzzHostileProviderIsolation(f *testing.F) {
 		if err != nil {
 			t.Fatalf("WrapDispatcher() error = %v", err)
 		}
-		if got := dispatcher.Dispatch(ctx, nil); got != downstream {
+		if got := dispatcher.Dispatch(ctx, nil); got != downstream { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("Dispatch() error = %v, want exact %v", got, downstream)
 		}
 
@@ -209,7 +209,7 @@ func FuzzHostileProviderIsolation(f *testing.F) {
 		if err != nil {
 			t.Fatalf("WrapKafkaPublisher() error = %v", err)
 		}
-		if got := publisher.Publish(ctx, kafka.Message{Topic: "events"}); got != downstream {
+		if got := publisher.Publish(ctx, kafka.Message{Topic: "events"}); got != downstream { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("Publish() error = %v, want exact %v", got, downstream)
 		}
 
@@ -225,7 +225,7 @@ func FuzzHostileProviderIsolation(f *testing.F) {
 		if err != nil {
 			t.Fatalf("WrapKafkaHandler() error = %v", err)
 		}
-		if got := handler.Handle(ctx, kafka.ConsumedMessage{}); got != downstream {
+		if got := handler.Handle(ctx, kafka.ConsumedMessage{}); got != downstream { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("Handle() error = %v, want exact %v", got, downstream)
 		}
 	})

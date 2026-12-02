@@ -74,7 +74,7 @@ func FuzzScanSnapshot(f *testing.F) {
 			time.Unix(createdAtSeconds, 0).UTC(),
 		)})
 		if len(metadata) > maximumStoredMetadataJSONBytes &&
-			err != eventsourcing.ErrSnapshotCorrupt {
+			err != eventsourcing.ErrSnapshotCorrupt { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("oversized metadata error = %v", err)
 		}
 	})

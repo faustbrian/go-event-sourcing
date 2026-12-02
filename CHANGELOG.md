@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Make enum switches list every value for the golib lint floor;
+  behavior is unchanged.
+
 ### Documentation
 
 - Clarify append certainty, copied dispatch results, callback I/O, split

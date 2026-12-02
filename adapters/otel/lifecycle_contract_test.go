@@ -177,7 +177,7 @@ func TestSDKSamplingAndShutdownCannotChangeDownstreamResult(t *testing.T) {
 	if err != nil {
 		t.Fatalf("WrapDispatcher() error = %v", err)
 	}
-	if got := dispatcher.Dispatch(context.Background(), nil); got != want {
+	if got := dispatcher.Dispatch(context.Background(), nil); got != want { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("sampled-out Dispatch() error = %v, want exact %v", got, want)
 	}
 	if len(recorder.Ended()) != 0 {
@@ -196,7 +196,7 @@ func TestSDKSamplingAndShutdownCannotChangeDownstreamResult(t *testing.T) {
 		t.Fatalf("meter Shutdown() error = %v", err)
 	}
 	for range 1024 {
-		if got := dispatcher.Dispatch(context.Background(), nil); got != want {
+		if got := dispatcher.Dispatch(context.Background(), nil); got != want { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("post-shutdown Dispatch() error = %v, want exact %v", got, want)
 		}
 	}
@@ -223,7 +223,7 @@ func TestExporterFailureCannotReplaceDownstreamResult(t *testing.T) {
 	if err != nil {
 		t.Fatalf("WrapDispatcher() error = %v", err)
 	}
-	if got := dispatcher.Dispatch(context.Background(), nil); got != want {
+	if got := dispatcher.Dispatch(context.Background(), nil); got != want { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("Dispatch() error = %v, want exact %v", got, want)
 	}
 	if got := exporter.calls.Load(); got != 1 {

@@ -539,7 +539,7 @@ func TestScanSnapshotRejectsCorruptStoredValues(t *testing.T) {
 			}
 			switch name {
 			case "aggregate version", "schema version", "schema overflow":
-				if err != eventsourcing.ErrSnapshotCorrupt {
+				if err != eventsourcing.ErrSnapshotCorrupt { //nolint:errorlint // the test asserts exact error identity.
 					t.Fatalf("scanSnapshot() classified stored envelope corruption as %v", err)
 				}
 			}

@@ -117,7 +117,7 @@ func FuzzScanMessage(f *testing.F) {
 
 		_, err := scanMessage(fakeRow{scan: scan})
 		if len(metadata) > maximumStoredMetadataJSONBytes &&
-			err != eventsourcing.ErrCorruptHistory {
+			err != eventsourcing.ErrCorruptHistory { //nolint:errorlint // the test asserts exact error identity.
 			t.Fatalf("oversized metadata error = %v", err)
 		}
 	})

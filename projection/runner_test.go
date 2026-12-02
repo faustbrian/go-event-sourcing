@@ -217,7 +217,7 @@ func TestRunnerReplaysUpcastLogicalEventsBeforeCheckpointingSource(t *testing.T)
 			if delivery.Mode() != eventsourcing.DeliveryReplay {
 				t.Fatalf("delivery mode = %s", delivery.Mode())
 			}
-			logical, decodeErr := decoder.Decode(delivery.Message())
+			logical, decodeErr := decoder.Decode(delivery.Message()) //nolint:contextcheck // the test exercises the context-free Decode wrapper.
 			if decodeErr != nil {
 				return decodeErr
 			}
@@ -475,7 +475,7 @@ func TestRunnerContainsHandlerPanicWithoutDisclosingValue(t *testing.T) {
 
 	result, err := runner.RunBatch(context.Background())
 	if !errors.Is(err, projection.ErrHandlerPanic) ||
-		strings.Contains(err.Error(), "secret") ||
+		strings.Contains(err.Error(), "secret") || //nolint:nilaway // err.Error() runs only after errors.Is matched a sentinel, so err is non-nil.
 		result.Handled() != 0 {
 		t.Fatalf("RunBatch() = %#v, %v", result, err)
 	}

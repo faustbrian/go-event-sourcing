@@ -75,7 +75,7 @@ func TestCommitErrorRedactsAndPreservesCause(t *testing.T) {
 		t.Fatalf("CommitError = %q", err)
 	}
 	var commitError *postgres.CommitError
-	if !errors.As(err, &commitError) || commitError.Cause != cause {
+	if !errors.As(err, &commitError) || commitError.Cause != cause { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("errors.As() = %#v", commitError)
 	}
 }

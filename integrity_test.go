@@ -232,7 +232,7 @@ func TestVerifyingReadersFailClosedBeforeExposingUntrustedMessages(
 						iterator.Err(),
 					)
 				}
-				if testCase.want != context.Canceled &&
+				if testCase.want != context.Canceled && //nolint:errorlint // the test asserts exact error identity.
 					(!errors.Is(
 						iterator.Err(),
 						eventsourcing.ErrMessageVerificationFailed,

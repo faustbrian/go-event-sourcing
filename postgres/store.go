@@ -295,7 +295,7 @@ func (store *Store) ReconcileAppend(
 		return nil, eventsourcing.CommitUnknown, reconciliationFailure(err)
 	}
 	barrierReleased := false
-	defer func() {
+	defer func() { //nolint:contextcheck // the barrier rollback must run after ctx is cancelled, on a fresh bounded context that pgx tracers see without caller values.
 		if !barrierReleased {
 			_ = rollbackReconciliationBarrier(tx)
 		}
@@ -336,7 +336,7 @@ func (store *Store) ReconcileAppend(
 		identityOutcome = eventsourcing.CommitCommitted
 		identityErr = nil
 	}
-	if err := rollbackReconciliationBarrier(tx); err != nil {
+	if err := rollbackReconciliationBarrier(tx); err != nil { //nolint:contextcheck // the barrier rollback must run after ctx is cancelled, on a fresh bounded context that pgx tracers see without caller values.
 		return nil, eventsourcing.CommitUnknown, reconciliationFailure(err)
 	}
 	barrierReleased = true
@@ -841,6 +841,8 @@ func matchesExpected(
 		return actual != 0
 	case eventsourcing.ExpectedVersionExact:
 		return actual == expected.Version()
+	case eventsourcing.ExpectedVersionAny:
+		fallthrough
 	default:
 		return true
 	}

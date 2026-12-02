@@ -275,7 +275,7 @@ func TestDispatcherReportsPartialSuccessAndOptionalContinuation(
 	}
 	err = stopping.Dispatch(context.Background(), deliveries)
 	assertDispatchError(t, err, publishFailure, 1, 1, 2, 3)
-	if strings.Contains(err.Error(), "secret") {
+	if strings.Contains(err.Error(), "secret") { //nolint:nilaway // the assertion helper above failed the test unless err matched the expected error.
 		t.Fatalf("publisher diagnostic was disclosed: %v", err)
 	}
 	if len(stoppingPublisher.messages) != 2 {
@@ -321,7 +321,7 @@ func TestDispatcherContainsPublisherPanic(t *testing.T) {
 		[]eventsourcing.Delivery{liveDelivery(t, testMessage(t))},
 	)
 	assertDispatchError(t, err, ErrPublisherPanic, 0, 1, 1, 1)
-	if strings.Contains(err.Error(), "secret") {
+	if strings.Contains(err.Error(), "secret") { //nolint:nilaway // the assertion helper above failed the test unless err matched the expected error.
 		t.Fatalf("panic value was disclosed: %v", err)
 	}
 }

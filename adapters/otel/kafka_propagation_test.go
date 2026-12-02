@@ -199,7 +199,7 @@ func TestKafkaHandlerPreservesCallerContextFromHostilePropagator(t *testing.T) {
 			if downstream.Value(key) != wantValue {
 				return errors.New("caller context value was replaced")
 			}
-			if context.Cause(downstream) != wantCause {
+			if context.Cause(downstream) != wantCause { //nolint:errorlint // the test asserts exact error identity.
 				return errors.New("caller cancellation cause was replaced")
 			}
 			if got := trace.SpanContextFromContext(downstream); !sameSpanContext(got, remote) {
@@ -320,7 +320,7 @@ func TestKafkaPropagationRejectsInvalidConfigurationAndOutboundData(t *testing.T
 	if !errors.As(err, &propagationErr) {
 		t.Fatalf("oversized message error type = %T", err)
 	}
-	if strings.Contains(err.Error(), strings.Repeat("x", 8)) {
+	if strings.Contains(err.Error(), strings.Repeat("x", 8)) { //nolint:nilaway // the errors.Is check above failed the test unless err matched.
 		t.Fatalf("error disclosed message data: %v", err)
 	}
 }

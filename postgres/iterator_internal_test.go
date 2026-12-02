@@ -248,7 +248,7 @@ func TestScanMessageRejectsCorruptStoredRows(t *testing.T) {
 			}
 			switch name {
 			case "position", "stream version", "schema version", "schema version overflow":
-				if err != eventsourcing.ErrCorruptHistory {
+				if err != eventsourcing.ErrCorruptHistory { //nolint:errorlint // the test asserts exact error identity.
 					t.Fatalf("scanMessage() classified stored envelope corruption as %v", err)
 				}
 			}

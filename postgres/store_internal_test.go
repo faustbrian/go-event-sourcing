@@ -149,7 +149,7 @@ func TestInsertMessageRejectsZeroAssignedPosition(t *testing.T) {
 		1,
 		0,
 	)
-	if err != eventsourcing.ErrCorruptHistory {
+	if err != eventsourcing.ErrCorruptHistory { //nolint:errorlint // the test asserts exact error identity.
 		t.Fatalf("insertMessage(zero position) error = %v", err)
 	}
 }
@@ -462,7 +462,7 @@ func assertDriverErrorRedacted(t testing.TB, err, cause error) {
 	if !errors.Is(err, ErrDatabaseOperationFailed) {
 		t.Fatalf("driver error was not classified: %v", err)
 	}
-	if strings.Contains(err.Error(), cause.Error()) {
+	if strings.Contains(err.Error(), cause.Error()) { //nolint:nilaway // the errors.Is check above failed the test unless err matched.
 		t.Fatalf("driver diagnostic was disclosed: %q", err)
 	}
 }
@@ -860,7 +860,7 @@ func TestReconcileAppendClassifiesDurableIdentityAndFailures(t *testing.T) {
 	) {
 		t.Fatalf("barrier failure = %#v, %d, %v", messages, outcome, err)
 	}
-	if barrierTx.rollbackCalls != 1 {
+	if barrierTx.rollbackCalls != 1 { //nolint:nilaway // storeWithTransaction returns a non-nil fake transaction.
 		t.Fatalf("barrier failure rollback calls = %d", barrierTx.rollbackCalls)
 	}
 
@@ -953,7 +953,7 @@ func TestReconcileAppendClassifiesDurableIdentityAndFailures(t *testing.T) {
 	rollbackFailure, rollbackFailureTx := storeWithTransaction(
 		rollbackFailureDatabase,
 	)
-	rollbackFailureTx.rollbackErr = failure
+	rollbackFailureTx.rollbackErr = failure //nolint:nilaway // storeWithTransaction returns a non-nil fake transaction.
 	if messages, outcome, err := rollbackFailure.ReconcileAppend(
 		context.Background(),
 		stream,
@@ -1030,7 +1030,7 @@ func TestReconcileAppendClassifiesDurableIdentityAndFailures(t *testing.T) {
 	if !matchingRows.closed {
 		t.Fatal("matching reconciliation did not close rows")
 	}
-	if matchingTx.rollbackCalls != 1 {
+	if matchingTx.rollbackCalls != 1 { //nolint:nilaway // storeWithTransaction returns a non-nil fake transaction.
 		t.Fatalf("matching reconciliation rollback calls = %d", matchingTx.rollbackCalls)
 	}
 	if len(database.queryArgs) != 1 || !reflect.DeepEqual(

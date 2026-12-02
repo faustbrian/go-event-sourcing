@@ -140,6 +140,8 @@ func (err *AppendError) Error() string {
 		return "event append did not commit"
 	case CommitCommitted:
 		return "event append committed before a later failure"
+	case CommitUnknown:
+		fallthrough
 	default:
 		return "event append outcome is unknown"
 	}

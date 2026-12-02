@@ -66,7 +66,7 @@ func TestJSONValidationRejectsUnterminatedContainer(t *testing.T) {
 
 	err := validateJSONValue(json.NewDecoder(strings.NewReader("[1}")), 0)
 	if !errors.Is(err, ErrMalformedEvent) ||
-		!strings.Contains(err.Error(), "unterminated JSON container") {
+		!strings.Contains(err.Error(), "unterminated JSON container") { //nolint:nilaway // err.Error() runs only after errors.Is matched a sentinel, so err is non-nil.
 		t.Fatalf("validateJSONValue(unterminated array) error = %v", err)
 	}
 }

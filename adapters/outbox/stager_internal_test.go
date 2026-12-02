@@ -800,7 +800,7 @@ func (row fakeRow) Scan(destinations ...any) error {
 	if row.err != nil {
 		return row.err
 	}
-	*destinations[0].(*int64) = row.value
+	*destinations[0].(*int64) = row.value //nolint:nilaway // the code under test always scans into exactly one destination.
 
 	return nil
 }
