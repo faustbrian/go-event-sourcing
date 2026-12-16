@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "callee-drops-context",
+      "path": "stager.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "09d51af63353d39aa315dda855cae5358d6b5ceb55b209619f4ef93168df5235",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "stager.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "2323764e617cf56510e3b1e4469a58ab705d61ea22c71b4db7c5228726d7e61f",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "stager.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "46b0d20ddd4d1572e36c2af47fedb68b52ce61c1a1bb71a1d932d43f96c4fe16",
+      "count": 2
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "stager.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "d5ab8c82feb30603fd0e5c704f2c816a88ebc4ee8acadecf10db78aebf12e776",
+      "count": 1
+    }
+  ]
+}

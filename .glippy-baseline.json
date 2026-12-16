@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "child_entity_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "9ebb2cd25dd0e37d77a2c79368c162a6fedf77d1b6e4b414d364b28865ec440b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "eventtest/global_reader_conformance.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "88dcd85be7e3716e13a8157c53d5662f8b90d03e92d4bd1bc89f64e80112d62a",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "eventtest/store_conformance.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "32247a8558251ac75c407b2cfd8944391699413fae788f8770dc10cb7fdb4321",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "eventtest/store_conformance.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "616122c63c3825330c559ca6f76884d03e6a702ce61eb4d7c539b157b7a80ef6",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "integrity_internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "0c62364b11a736852228cac168bcf6cbff70a3f95b6bf5a150eb755700447766",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "integrity_internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "c7ecc79648cb1113ba3b7c44cfae93d98f14097a442e939d3791fb092d597242",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "memory/store.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "107112e20c8925fc1dac488e102cd3f67d7e9ff740f7793c383f9bc84a834217",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "store.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "c1225f998b70b7181b1d0aec6e9a65f24025b8bbaf578146a479e24ebd52c515",
+      "count": 1
+    }
+  ]
+}
