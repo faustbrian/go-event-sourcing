@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "callee-drops-context",
+      "path": "store.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "00e819af657e6423e9212f01c2c185288ea6b71ef6d30ba4f4a7af12da615778",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "store.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "061571f76cf264a0ab49850f1b8824674d076e1bd311906064372f20e5f48416",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "store_internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "5945f85d29380e79b4b711110eb8cd20bdd3c60ef4a716d046c9d530252d4233",
+      "count": 2
+    }
+  ]
+}

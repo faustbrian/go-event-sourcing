@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "callee-drops-context",
+      "path": "store.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "48d6fcdcbc8fcad9cf04621b79e78c9ac95da8e109e8e145a0f781a58e218e1f",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "store.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "ccfffaf584b6c37e9900457f57854915f07b528e444995140e449cbc3199f4dc",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "store.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "ff431c0b9e1d828582f29d9c3d9a038d5a01e99e56d4ebf546fe953005b196dd",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "store_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "2ad6aaaa052eb15ba2b540f41969fc78c222c278c2150847e1efa893b38a2ba1",
+      "count": 1
+    }
+  ]
+}
