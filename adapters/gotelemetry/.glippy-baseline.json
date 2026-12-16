@@ -2,6 +2,125 @@
   "schema_version": 2,
   "entries": [
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "instrumentation.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "35bf52f52744f5b7eadacf8848da8d7b80fbebd88781bd6d9aece07fc89ec6f3",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "instrumentation.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "5b8d9283e45c59e6de07b895f6b15f5e35966a3512977ed471a910b7185e5c5d",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "isolation.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "549d5afd99c331cf20a1a51b9aaef1a228177613dcf6ee128b069612eeb231ec",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "process_manager.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "7424c5870c4c4d2a9754841afd6f86dfd814404a0fb32e4f75ae0d01e687cfc8",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "projection.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "d33c25560351f2824bc44cf6388fdc072fff080878745e21a69e68278ee82271",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "projection_checkpoint.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "09decedc249d0475b82a5d61274e015be6a6b421efd8b3a540cc8d85918fd224",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "projection_checkpoint.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "2b1168acb62639388da8b445f7f8eb8c57c90cf2641c050e6323adc2204d57c7",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "projection_control.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "42991abf4cae5f95cc77ae9f526f532ab49c24bd713806b31059d9549662f65a",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "projection_handler.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "e3d23169ac1eb2d1ab4c8fb76685241fbf6c180be070c0f0d801b7d552049f82",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "2ddf9899eb308259d12d26837c5b6be6e335bf57844bf09b2ddf84a2823699e9",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "7cecb1a64b9e83b4c88d9f2dc1650ce28996f196b57690cab83ef4ac4b554a43",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "serialization.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "addf11da19a6007356b578224a4f16fc03914bf7dc376004abfae7a8a69cfa1b",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "serialization.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "739eed8ecb0636f44df7151f9ed3db52bbd59de14d13d4b204fd92bf48f911f8",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "serialization.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "ff65654e2945a3699bf60a6bdfb1633ba4093832fb33984255436a9772044f79",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "snapshot_store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "46e558666fd125095eba960379825a6ac59a8db914fc21772a6c4ffbfceaa039",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "snapshot_store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "90f139de1bb0fefce748c9862ae2287b530b140b8941210cb90d6f2b5fda22bd",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "snapshot_store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "f32b3b0b189f91ed06ab87c123be2c60f51b40bbeb0ef5b592841883c7f9132a",
+      "count": 1
+    },
+    {
       "rule_id": "callee-drops-context",
       "path": "store.go",
       "message_key": "callee-drops-context",
@@ -20,6 +139,62 @@
       "path": "store.go",
       "message_key": "callee-drops-context",
       "source_fingerprint": "ff431c0b9e1d828582f29d9c3d9a038d5a01e99e56d4ebf546fe953005b196dd",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "store.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "59e120db8b6158260eb9f5bd535827ea488b7bda2cc4448d6036e21761cc3b38",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "store.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "10f424ff071c00dbb02e7a1700970596717a91a10d5cd4ea04df3e203434e65a",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "2542faad73bbcdaa8cef156d39cfec3d466cdbf7c78c7eae3ffc3f2b0933488b",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4d4cd8fd7829d1a9b3f93eceb39cbca2428369c9eb7ef82fff9ce9540fa0d119",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "80701f09b6924433791910bdb19d92ea2bdd5ca45e2baf4e881e5e1fffa9c5d0",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "8d2f856c74a1e0ba98ae575dc4be112c5c2651b20356dcf4fb61a270fdbca192",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "97eefc14e576373b6d37cf897dc16b765e8fa0e3bd04d52b3a2b4b8f43c80307",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "store.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "d13b4b122645fd9a0e34412421c0448a6d6948a2fe86816c66f046a40b570105",
       "count": 1
     },
     {

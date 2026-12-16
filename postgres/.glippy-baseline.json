@@ -9,6 +9,20 @@
       "count": 2
     },
     {
+      "rule_id": "context/no-background",
+      "path": "store.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "6b4be762b323c800d0c36cf36efb5a4d74b35973014234a5d32963c76e3aad49",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "store.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "92f33e4f72734ff9196d7dad51210385c0ef556c34bc4a2168a5f6546a47684d",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-switch-case",
       "path": "store.go",
       "message_key": "missing-cases",
