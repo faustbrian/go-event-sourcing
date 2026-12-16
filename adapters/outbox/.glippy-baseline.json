@@ -28,6 +28,13 @@
       "message_key": "callee-drops-context",
       "source_fingerprint": "d5ab8c82feb30603fd0e5c704f2c816a88ebc4ee8acadecf10db78aebf12e776",
       "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "stager.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "639793f83ef8c9ce5d1ea9e60c86e6f9ebf65133c571feac17f47e1e40167ac7",
+      "count": 2
     }
   ]
 }

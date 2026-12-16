@@ -9,6 +9,20 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "decoder.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "fae0f786b3ad3b5c979d3d17c0d911998c8e546b6ca961c4c176d17f617088b7",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "eventtest/dispatcher_conformance.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "b57413c3ef3f418e8ccf0a91ee7bb5fc52ae8171e93455465de02dc8de8ae775",
+      "count": 1
+    },
+    {
       "rule_id": "resource-not-closed",
       "path": "eventtest/global_reader_conformance.go",
       "message_key": "resource-not-closed",
