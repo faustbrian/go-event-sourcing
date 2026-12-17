@@ -36,9 +36,9 @@ existing applications. The current `adapters/outbox` v1 module still uses
 core-v1 and PostgreSQL-v1; it cannot stage core-v2 plans or use PostgreSQL-v2
 writers without a separate coordinated major adoption after publication.
 
-`api/v1.0.0.txt` preserves the exact released PostgreSQL-v1 API from commit
-`9f7bffbb757620e0e0796d9fb564bf66e3cabf7a`; `api/baseline.txt` describes the
-current PostgreSQL major. Preservation does not claim cross-major compatibility.
+The released PostgreSQL-v1 API is the one at commit
+`9f7bffbb757620e0e0796d9fb564bf66e3cabf7a`; CI compares the current PostgreSQL
+major with the pull request base. Neither claims cross-major compatibility.
 
 ## Embedded migrations
 

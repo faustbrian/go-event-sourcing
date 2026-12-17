@@ -28,8 +28,8 @@ Go-Queue remains v1.0.0. Envelope bytes, queue acceptance, input ordering, and
 queue-owned settlement remain unchanged. Existing queue-v1 callers can retain
 their public release with core-v1.
 
-`api/v1.0.0.txt` preserves the released v1 API. `api/baseline.txt` tracks the
-current major; it does not assert cross-major nominal compatibility.
+CI compares the exported API with the pull request base; it does not assert
+cross-major nominal compatibility.
 
 ## Quick start
 
@@ -279,9 +279,7 @@ effects.
 
 ## Development
 
-From the repository root, run `golib check --local --module adapters/queue`
-for bounded checks or `golib check --module adapters/queue` for the complete
-module contract. From this module directory, run `make integration` with
+From the repository root, `scripts/check.sh` runs the repository checks. From this module directory, run `make integration` with
 a Docker-compatible runtime for digest-pinned durable Valkey Streams evidence.
 See [delivery guarantees](../docs/delivery-guarantees.md) for duplicate windows, fault and
 fuzz coverage, backend claim boundaries, and benchmark methodology.

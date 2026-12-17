@@ -74,9 +74,9 @@ remain unchanged during their existing support interval. Root-v2 availability
 does not retire them or change their published contracts. Existing v1
 applications can continue using their selected public releases.
 
-`api/v1.0.0.txt` preserves the exact released root API from commit
-`9f7bffbb757620e0e0796d9fb564bf66e3cabf7a`. `api/baseline.txt` is the current
-root-major API snapshot; cross-major compatibility is an adoption decision,
+The released root v1 API is the one at commit
+`9f7bffbb757620e0e0796d9fb564bf66e3cabf7a`; CI compares the current root major
+with the pull request base. Cross-major compatibility is an adoption decision,
 not an assertion that the two module identities are interchangeable.
 
 ## Patch upgrade requirements

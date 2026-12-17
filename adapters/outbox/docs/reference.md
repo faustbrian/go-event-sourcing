@@ -26,8 +26,7 @@ PostgreSQL v2.0.2 to include the published admission/checkpoint fixes.
 No envelope encoding, SQL, staging order, savepoint or outer-transaction
 ownership changes. The caller still owns commit, dispatch and ambiguity
 reconciliation. Source stays in `adapters/outbox`; Go 1.27 is required.
-`api/v3-baseline.txt` is the current projection; the released v1 and v2
-API files remain historical evidence. Existing adapter-v2 consumers can
+CI compares the current API with the pull request base. Existing adapter-v2 consumers can
 keep their independently published outbox-v1 composition.
 
 ## V2 migration
@@ -46,9 +45,7 @@ no envelope bytes, SQL, savepoint behavior, staging order, or transaction
 ownership. Existing v1 callers can retain the published outbox-v1 module
 with core-v1 and PostgreSQL-v1.
 
-`api/v1.0.0.txt` preserves the released v1 API; `api/baseline.txt` preserves
-the adapter-v2 projection. The two nominal APIs are not
-interchangeable.
+The released v1 and adapter-v2 nominal APIs are not interchangeable.
 
 ## Quick start
 

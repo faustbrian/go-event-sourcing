@@ -33,8 +33,8 @@ ownership stay unchanged. Deprecated `adapters/gotelemetry` v1 remains an
 independent core-v1 implementation throughout its support interval. Existing
 otel-v1 callers can retain their public release.
 
-`api/v1.0.2.txt` preserves the released v1 API. `api/baseline.txt` tracks the
-current major; it does not assert cross-major nominal compatibility.
+CI compares the exported API with the pull request base; it does not assert
+cross-major nominal compatibility.
 
 ## Quick start
 
@@ -417,10 +417,9 @@ diagnosis.
 ## Development
 
 From this module directory, run `make check` for the focused module contract.
-From the repository root, run `make check-full` for the complete repository
-contract. Release evidence also requires the module-scoped race, fuzz,
-security, API, documentation, benchmark, exact statement-coverage, and exact
-viable-mutation gates declared in `modules.json`.
+From the repository root, `scripts/check.sh` runs the repository checks
+for every module, including race, fuzz smoke, security, API and documentation
+checks.
 
 ## Related packages
 

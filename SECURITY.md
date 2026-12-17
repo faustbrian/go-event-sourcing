@@ -9,10 +9,8 @@ details, credentials, private fixtures, or affected deployment information.
 
 Include the affected module and version, impact, reproduction, preconditions,
 and any suggested mitigation. Reports are acknowledged as soon as practical;
-timelines depend on severity and verification. The repository maintainer follows
-the shared [vulnerability-management policy](https://github.com/faustbrian/go-library-tools/blob/main/docs/ecosystem/security/vulnerability-management.md)
-for severity, response targets, private evidence, embargoes, advisories, and
-coordinated publication of affected modules.
+timelines depend on severity and verification. Maintainers assess severity, coordinate a fix and publish a GitHub
+security advisory for confirmed vulnerabilities.
 
 ## Supported Versions
 
