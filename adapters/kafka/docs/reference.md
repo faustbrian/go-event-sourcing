@@ -31,8 +31,8 @@ acknowledgement behavior, ordering, and ownership remain unchanged. Deprecated
 `adapters/gokafka` v1 remains an independent core-v1 implementation throughout
 its support interval. Existing Kafka-v1 callers can retain their public release.
 
-`api/v1.0.2.txt` preserves the released v1 API. `api/baseline.txt` tracks the
-current major; it does not assert cross-major nominal compatibility.
+CI compares the exported API with the pull request base; it does not assert
+cross-major nominal compatibility.
 
 ## Record mapping
 
@@ -392,7 +392,7 @@ before use. See [`example_test.go`](../example_test.go).
 ## Development
 
 From this module directory, run `make check` for the focused contract. From the
-repository root, run `make check-full` for the complete repository contract. The
+repository root, `scripts/check.sh` runs the repository checks. The
 focused command is a development loop and is not release evidence. With Docker available,
 `make integration` verifies synchronous Zstandard dispatch, complete envelope
 reconstruction, per-aggregate order, consumer handling, dead-letter publication

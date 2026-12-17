@@ -403,10 +403,8 @@ diagnosis.
 ## Development
 
 From this module directory, run `make check` for the focused compatibility contract.
-From the repository root, run `make check-full` for the complete repository
-contract. Release evidence also requires the module-scoped race, security, API,
-documentation, exact statement-coverage, and exact viable-mutation gates
-declared in `modules.json`.
+From the repository root, `scripts/check.sh` runs the repository checks
+for every module, including race, security, API and documentation checks.
 
 ## Related packages
 

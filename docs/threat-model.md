@@ -8,7 +8,7 @@ deployment certification or evidence that every security gate has passed.
 
 ## Scope and assets
 
-The [module manifest](../modules.json) is the inventory authority. Production
+The tracked `go.mod` files define the module inventory. Production
 boundaries include the root core, memory stores, process managers, projections,
 snapshots, PostgreSQL, and the outbox, queue, Kafka, and OpenTelemetry adapters.
 The deprecated `gokafka` and `gotelemetry` modules retain the corresponding

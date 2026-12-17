@@ -71,9 +71,8 @@ modules:
 - `adapters/otel`;
 - `adapters/gotelemetry` compatibility implementation.
 
-For the exact release inputs, `make inventory`, every affected module check,
-every affected release dry-run, the repository check, and the stable GitHub
-Actions job must pass. A failed, cancelled, skipped, stale, advisory substitute,
+For the exact release inputs, `scripts/check.sh`, every affected module check
+and the stable GitHub Actions job must pass. A failed, cancelled, skipped, stale, advisory substitute,
 or missing required result blocks release. NilAway remains advisory and visible;
 its diagnostics are not a substitute for runtime evidence.
 

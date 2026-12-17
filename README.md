@@ -25,10 +25,6 @@ The core v2 API and independently versioned adapter contracts follow the
 compatibility policy in
 [the release notes](docs/release-notes.md).
 
-For ecosystem-wide package selection, construction, ownership, and lifecycle
-guidance, see the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/tree/v1.4.0/docs/ecosystem)
-and its [persistence and durability family guidance](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Quickstart
 
 Install the published core v2.0.0 with
@@ -102,13 +98,11 @@ described in the release notes.
 
 ## Development
 
-Use Go 1.27.2 and the verified public Tools v2.2.0 binary; module minima remain
-Go 1.27.0. `make check` and `make ci` select bounded checks, including existing
-memory concurrency/cancellation assertions. `make check-full` explicitly
-selects the original full campaign. All-module integration tags retain their
-owned database/broker fixtures; memory assertions alone do not qualify them.
-See [contributing](CONTRIBUTING.md#verification) for standalone tests, active
-fuzz smoke, optional focused mutation, tooling installation and release checks.
+Use Go 1.27.2; module minima remain Go 1.27.0. `scripts/check.sh` runs the
+same checks as CI, including the `integration`-tagged suites, whose owned
+database/broker fixtures need Docker. See
+[contributing](CONTRIBUTING.md#verification) for standalone tests and active
+fuzz smoke.
 
 ## Documentation
 
